@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>Happy Birthday Falvia 👑</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+
+:root {
+  --gold:#e7bd70;
+  --light:#ffe7b0;
+  --dark:#090909;
+  --panel:#15130f;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--dark);
+  color:#fff8ec;
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+#particles {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+}
+
+section {
+  position:relative;
+  z-index:1;
+}
+
+.gold { color:var(--gold); }
+
+.eyebrow {
+  letter-spacing:5px;
+  text-transform:uppercase;
+  font-size:10px;
+  color:var(--gold);
+  font-weight:700;
+}
+
+h1,h2 {
+  font-family:'Playfair Display',serif;
+}
+
+button {
+  cursor:pointer;
+  font-family:inherit;
+}
+
+.hero {
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:35px 20px;
+  background:
+    radial-gradient(ellipse at center, #4b351b 0%, #17110b 35%, #090909 75%);
+}
+
+.hero-content {
+  max-width:650px;
+  animation:appear 1.5s ease;
+}
+
+.crown {
+  font-size:55px;
+  display:block;
+  margin-bottom:20px;
+  animation:float 3s infinite ease-in-out;
+}
+
+.hero h1 {
+  font-size:clamp(55px,13vw,105px);
+  letter-spacing:3px;
+  line-height:1.05;
+  background:linear-gradient(120deg,#fff1c8,#d49b43,#fff1c8);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.hero .subtitle {
+  color:#d4c4a5;
+  margin:20px auto;
+  line-height:1.8;
+  max-width:440px;
+}
+
+.primary-btn {
+  background:linear-gradient(120deg,#f5d99c,#b47c30);
+  color:#1a1207;
+  border:0;
+  border-radius:50px;
+  padding:16px 30px;
+  font-weight:800;
+  font-size:13px;
+  letter-spacing:1px;
+  margin-top:25px;
+  box-shadow:0 0 30px #d8a34d35;
+  transition:.3s;
+}
+
+.primary-btn:hover {
+  transform:translateY(-4px);
+  box-shadow:0 0 35px #e7bd7070;
+}
+
+section.content {
+  padding:100px 20px;
+  text-align:center;
+  max-width:850px;
+  margin:auto;
+}
+
+.content h2 {
+  font-size:clamp(35px,7vw,55px);
+  margin:15px 0;
+}
+
+.intro {
+  color:#bcb4a6;
+  line-height:1.9;
+  max-width:600px;
+  margin:15px auto;
+}
+
+.divider {
+  width:70px;
+  height:2px;
+  background:var(--gold);
+  margin:25px auto;
+}
+
+.card {
+  background:linear-gradient(145deg,#201b12,#100e0b);
+  border:1px solid #b68b4b40;
+  border-radius:20px;
+  padding:30px;
+  margin:20px auto;
+  max-width:600px;
+  box-shadow:0 20px 60px #0007;
+}
+
+.card p {
+  color:#c8beae;
+  line-height:1.9;
+}
+
+.jokes {
+  display:grid;
+  gap:15px;
+  margin-top:35px;
+}
+
+.joke {
+  background:#17140f;
+  border:1px solid #9b773b45;
+  border-radius:16px;
+  padding:22px;
+  text-align:left;
+  transition:.3s;
+}
+
+.joke:hover {
+  transform:translateY(-4px);
+  border-color:var(--gold);
+}
+
+.joke strong {
+  display:block;
+  color:var(--gold);
+  margin-bottom:10px;
+}
+
+.letter {
+  font-family:'Playfair Display',serif;
+  font-size:19px;
+  line-height:2;
+  color:#e6d8c1;
+  text-align:left;
+}
+
+.gift {
+  font-size:95px;
+  cursor:pointer;
+  display:inline-block;
+  transition:.5s;
+  filter:drop-shadow(0 0 20px #d9a94c50);
+}
+
+.gift:hover {
+  transform:scale(1.15) rotate(-7deg);
+}
+
+#giftMessage {
+  display:none;
+  animation:appear .7s ease;
+}
+
+.cake {
+  font-size:110px;
+  margin:25px;
+  animation:float 3s infinite;
+}
+
+.final {
+  min-height:85svh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:40px 20px;
+  background:radial-gradient(ellipse at center,#51381755,#090909 70%);
+}
+
+.final h2 {
+  font-size:clamp(40px,9vw,75px);
+  color:var(--gold);
+  margin:20px 0;
+}
+
+footer {
+  padding:35px 15px;
+  text-align:center;
+  color:#81796d;
+  font-size:12px;
+}
+
+.music {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:5;
+  border:1px solid #d9b16c80;
+  background:#19140c;
+  color:var(--gold);
+  padding:13px 18px;
+  border-radius:50px;
+  font-size:12px;
+}
+
+.hidden { display:none; }
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(25px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+@keyframes float {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-12px)}
+}
+
+.confetti {
+  position:fixed;
+  top:-20px;
+  z-index:10;
+  pointer-events:none;
+  animation:fall linear forwards;
+}
+
+@keyframes fall {
+  to {transform:translateY(110vh) rotate(800deg);opacity:0}
+}
+
+@media(min-width:700px) {
+  .jokes {grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<audio id="music" loop>
+  <source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music" onclick="toggleMusic()" id="musicBtn">
+  ♫ PLAY MUSIC
+</button>
+
+<!-- OPENING -->
+<section class="hero" id="home">
+  <div class="hero-content">
+
+    <span class="crown">👑</span>
+
+    <div class="eyebrow">A special day • A special human</div>
+
+    <h1>FALVIA</h1>
+
+    <p class="subtitle">
+      Some birthdays deserve more than a simple message.
+      Today, we're celebrating YOU!
+    </p>
+
+    <button class="primary-btn" onclick="startSurprise()">
+      ENTER YOUR BIRTHDAY WORLD ✨
+    </button>
+
+    <p style="margin-top:35px;color:#8f8068;font-size:11px;letter-spacing:3px">
+      MADE WITH COUSIN ENERGY ❤️
+    </p>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="content" id="welcome">
+  <div class="eyebrow">The day has arrived</div>
+
+  <h2>HAPPY BIRTHDAY,<br><span class="gold">FALVIA!</span></h2>
+
+  <div class="divider"></div>
+
+  <p class="intro">
+    Today is not just another day.
+    It's the day one of the family's most unforgettable characters
+    came into existence. 😂
+  </p>
+
+  <p class="intro">
+    So sit comfortably, enjoy the experience
+    and prepare yourself. This website has absolutely
+    no intention of behaving normally today.
+  </p>
+</section>
+
+<!-- ROAST -->
+<section class="content">
+  <div class="eyebrow">A little cousin business</div>
+  <h2>The Birthday <span class="gold">Roast 😂</span></h2>
+
+  <p class="intro">
+    Because no birthday celebration is complete
+    without a little friendly family disrespect.
+  </p>
+
+  <div class="jokes">
+
+    <div class="joke">
+      <strong>01. THE MAIN CHARACTER</strong>
+      <p>Falvia really wakes up every day thinking she's the CEO of this family. Today, unfortunately, we agree. 😭</p>
+    </div>
+
+    <div class="joke">
+      <strong>02. AGE UPDATE</strong>
+      <p>Another year older, supposedly wiser... we'll wait for the evidence. 😂</p>
+    </div>
+
+    <div class="joke">
+      <strong>03. THE ATTITUDE</strong>
+      <p>May your confidence remain unlimited and your drama remain within manageable family limits.</p>
+    </div>
+
+    <div class="joke">
+      <strong>04. FAMILY LEGEND</strong>
+      <p>You're not getting rid of us. Being related to us is a lifetime subscription. No cancellation policy! 🤣</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- APPRECIATION -->
+<section class="content">
+  <div class="eyebrow">Beyond the jokes</div>
+
+  <h2>A Little <span class="gold">Appreciation ❤️</span></h2>
+
+  <div class="card">
+    <p class="letter">
+      Dear Falvia,<br><br>
+
+      Today, I just want to remind you how special you are
+      to this family and how grateful I am to have you as my cousin.<br><br>
+
+      Life is full of different seasons, unexpected challenges
+      and beautiful moments. As you step into another year,
+      I hope you experience more happiness, more opportunities,
+      more achievements and countless reasons to smile.<br><br>
+
+      Never stop believing in yourself. Keep growing,
+      keep shining and keep being the unique person you are.<br><br>
+
+      May God guide your steps, protect you and bless
+      everything you put your heart into.<br><br>
+
+      Happy birthday, cousin. You're appreciated more
+      than words can explain.<br><br>
+
+      With love,<br>
+      <span class="gold">Your favourite cousin. 😉</span>
+    </p>
+  </div>
+</section>
+
+<!-- GIFT -->
+<section class="content">
+  <div class="eyebrow">Something is waiting</div>
+
+  <h2>Your Mystery <span class="gold">Gift 🎁</span></h2>
+
+  <p class="intro">
+    Falvia, you've unlocked a mystery gift.
+    Tap the box to discover what's inside.
+  </p>
+
+  <div class="gift" onclick="openGift()" id="gift">
+    🎁
+  </div>
+
+  <p style="color:#9b8b70;font-size:12px;margin-top:15px">
+    TAP TO OPEN YOUR SURPRISE
+  </p>
+
+  <div class="card" id="giftMessage">
+    <div style="font-size:55px">💎</div>
+    <h2 class="gold">YOUR GIFT!</h2>
+
+    <p>
+      A lifetime supply of happiness, unlimited blessings,
+      genuine friendships, beautiful memories
+      and success in everything you pursue.
+      <br><br>
+      Unfortunately, the delivery company doesn't accept returns.
+      So you're stuck with all these blessings. 😂❤️
+    </p>
+  </div>
+</section>
+
+<!-- CAKE -->
+<section class="content">
+  <div class="eyebrow">The grand moment</div>
+
+  <h2>Make A <span class="gold">Wish! 🎂</span></h2>
+
+  <div class="cake">🎂</div>
+
+  <p class="intro">
+    A new chapter. New opportunities.
+    New memories waiting to be created.
+  </p>
+
+  <button class="primary-btn" onclick="celebrate()">
+    LET'S CELEBRATE! 🎉
+  </button>
+
+  <p id="celebrationMessage" class="gold" style="margin-top:25px"></p>
+</section>
+
+<!-- FINALE -->
+<section class="final">
+  <div class="eyebrow">One last thing...</div>
+
+  <h2>KEEP SHINING,<br>FALVIA. ✨</h2>
+
+  <p class="intro">
+    May your next chapter be filled with laughter,
+    answered prayers, exciting adventures,
+    beautiful opportunities and endless blessings.
+  </p>
+
+  <div class="divider"></div>
+
+  <h1 style="font-size:26px;color:#f4d69a">
+    HAPPY BIRTHDAY! 👑
+  </h1>
+
+  <p style="margin-top:25px;color:#9e8e73">
+    Proud to call you my cousin.
+  </p>
+
+  <p style="margin-top:40px;font-size:11px;letter-spacing:3px;color:#b08a50">
+    END OF TRANSMISSION.
+  </p>
+</section>
+
+<footer>
+  Crafted with ❤️ for Falvia.
+  <br><br>
+  A birthday worth celebrating.
+</footer>
+
+<script>
+
+// START EXPERIENCE
+function startSurprise() {
+  document.getElementById("welcome")
+    .scrollIntoView({behavior:"smooth"});
+
+  startMusic();
+  confetti(80);
+}
+
+// MUSIC
+const music = document.getElementById("music");
+
+function startMusic() {
+  music.play().then(() => {
+    document.getElementById("musicBtn").innerText =
+      "♫ PAUSE MUSIC";
+  }).catch(() => {});
+}
+
+function toggleMusic() {
+  if (music.paused) {
+    startMusic();
+  } else {
+    music.pause();
+    document.getElementById("musicBtn").innerText =
+      "♫ PLAY MUSIC";
+  }
+}
+
+// MYSTERY GIFT
+function openGift() {
+  document.getElementById("gift").innerText = "🎉";
+
+  document.getElementById("giftMessage").style.display = "block";
+
+  confetti(100);
+}
+
+// CELEBRATION
+function celebrate() {
+  const message = document.getElementById("celebrationMessage");
+
+  message.innerText =
+    "FALVIA DESERVES THE WORLD! 🎆🎉";
+
+  confetti(160);
+}
+
+// CONFETTI
+function confetti(amount) {
+  const symbols = ["✨","⭐","🎉","💛","✦","🎊"];
+
+  for (let i = 0; i < amount; i++) {
+    const el = document.createElement("div");
+
+    el.className = "confetti";
+    el.innerText = symbols[Math.floor(Math.random()*symbols.length)];
+
+    el.style.left = Math.random()*100 + "vw";
+    el.style.fontSize = (12 + Math.random()*18) + "px";
+    el.style.animationDuration = (3 + Math.random()*4) + "s";
+
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), 7500);
+  }
+}
+
+// BACKGROUND PARTICLES
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resize);
+resize();
+
+for (let i=0; i<65; i++) {
+  particles.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*2+0.5,
+    speed:Math.random()*0.35+0.1,
+    alpha:Math.random()
+  });
+}
+
+function animate() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  particles.forEach(p => {
+    p.y -= p.speed;
+
+    if (p.y < 0) {
+      p.y = canvas.height;
+      p.x = Math.random()*canvas.width;
+    }
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+
+    ctx.fillStyle =
+      `rgba(231,189,112,${p.alpha})`;
+
+    ctx.fill();
+  });
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+</script>
+
+</body>
+</html>
